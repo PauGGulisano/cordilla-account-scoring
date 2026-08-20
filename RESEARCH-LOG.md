@@ -78,3 +78,64 @@ Two things that are not clean:
    trains the model on an average of regimes.
 
 That 2026Q2 collapse is the thread I pulled next.
+
+## Entry 4 — Step 2, the censored labels (`audit/02_label_maturity.py`)
+
+**Hypothesis going in:** the 2026Q2 conversion collapse is not a market
+downturn, it is the label window failing to close.
+
+**Confirmed.** 101 rows (8.4% of the file) have a `snapshot_date` less than 90
+days before 2026-08-01. The target is "converted within 90 days of snapshot", so
+those rows have not had their full window. Every single one is recorded as 0.
+Zero conversions among 101 rows, against a 7.1% rate on mature rows. That is not
+a market signal, it is censoring written down as a negative.
+
+Numbers I would stand behind:
+- Base rate is understated by 8.4% relative (6.50% file-wide vs 7.10% mature).
+- ~7 conversions are probably sitting in the file as zeros.
+- The censoring is *graded*, not binary — a 5-day-old row has had 5% of its
+  window, an 85-day-old row 94%.
+
+**The part I had to check rather than assume:** whether the censored rows are a
+random slice. They are not, but the skew is more specific than I first wrote.
+Claude Code's first draft of the finding said the censored rows "carry
+systematically more engagement". The actual ratios are MQLs +33% and web
+touchpoints +11%, but `sales_contacts_90d` is 21% *lower* and `employee_count`
+8% lower. So "more engagement" was wrong as a blanket claim. The accurate
+version — which is a better finding anyway — is that censored rows look
+**marketing-warm and sales-untouched**, because nobody has worked them yet. That
+is exactly the profile of an account a rep should be calling, and the file
+teaches the model to mark it down. I rewrote the finding in the script.
+
+**Dead end I want to record:** I looked for censoring concentrated in a
+particular `account_type` or `industry` (Manufacturing is 13.3% censored vs 5.0%
+for Retail). With 10–28 rows per cell that spread is within noise, so I did not
+build anything on it.
+
+## Entry 5 — Step 3, intent coverage (`audit/03_intent_coverage.py`)
+
+**Hypothesis:** 40% missingness plus a median imputer means the pipeline is
+telling the model "average" where the truth is "unknown".
+
+**Confirmed, with a qualifier that cost me a finding.**
+
+- Coverage itself predicts the outcome: 8.22% conversion when the vendor has
+  data, 3.94% when it does not — a 2.08x gap.
+- The imputer fills 25.3 (the exact median), so an uncovered account is
+  presented as average-intent rather than unknown.
+- Net effect: uncovered accounts are scored **1.41x** their true rate, covered
+  accounts **0.89x** theirs. Roughly 40% of any batch over-scored, 60%
+  under-scored, driven entirely by third-party coverage.
+
+**The qualifier.** I expected this to poison the top of the list, and checked
+before claiming it. It does not: the top decile is only 10.8% uncovered against
+40.2% file-wide, because a high score mostly requires a high *observed* intent
+value and only covered accounts can have one. So the imputation artefact lives
+in the **middle band**, not the top. I added that as an explicit counter-finding
+in 3.4 rather than quietly dropping it — it happens to converge with step 5's
+conclusion, that the top decile is the only trustworthy part.
+
+**Discrepancy worth naming:** the brief states intent data "skews toward larger
+accounts". In this file coverage is flat across employee-count deciles (53–66%,
+no trend). The documented data-generating story and the file I was handed do not
+agree. I am going with the file.
