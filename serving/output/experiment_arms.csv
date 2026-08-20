@@ -1,0 +1,301 @@
+account_id,account_type,industry,cohort_label,freshness,age_days,arm,rank_in_arm,web_touchpoints_90d,intent_score,trial_active_users,model_score
+ACC-01283,Suspect,Retail,Vendor intent only,aging,122,challenger_model,1.0,3,61.2,0,0.1756819094801484
+ACC-01129,Prospect,Manufacturing,Vendor intent only,aging,126,challenger_model,2.0,5,77.5,0,0.11346219942801374
+ACC-01102,Prospect,Professional Services,Self-directed research,aging,96,challenger_model,3.0,10,42.5,0,0.10783694502697466
+ACC-00101,Former Customer,Manufacturing,Vendor intent only,aging,140,challenger_model,4.0,0,45.6,0,0.10684008407039038
+ACC-00506,Suspect,Software,Vendor intent only,fresh,20,challenger_model,5.0,0,51.8,0,0.10604810116440141
+ACC-00076,Suspect,Financial Services,Stalled trial,fresh,87,challenger_model,6.0,9,34.6,0,0.10311322001047164
+ACC-01493,Prospect,Healthcare,Self-directed research,aging,91,challenger_model,7.0,10,40.7,0,0.09569658236626725
+ACC-01471,Former Customer,Professional Services,Self-directed research,fresh,29,challenger_model,8.0,9,45.7,0,0.0950813307224932
+ACC-00915,Prospect,Retail,Vendor intent only,aging,104,challenger_model,9.0,3,43.7,0,0.09501886788438467
+ACC-01128,Suspect,Retail,Active evaluation,aging,143,challenger_model,10.0,0,,5,0.09209820670381863
+ACC-00787,Former Customer,Manufacturing,Active evaluation,aging,119,challenger_model,11.0,0,53.2,5,0.0906834440762641
+ACC-00391,Former Customer,Retail,Self-directed research,aging,150,challenger_model,12.0,11,,0,0.0893375356770386
+ACC-01394,Suspect,Healthcare,Active evaluation,fresh,81,challenger_model,13.0,9,,1,0.08826302031049164
+ACC-00989,Suspect,Professional Services,Self-directed research,aging,92,challenger_model,14.0,9,,0,0.08684647485124945
+ACC-01475,Suspect,Retail,Active evaluation,fresh,49,challenger_model,15.0,5,41.7,1,0.07834794029739756
+ACC-01179,Suspect,Manufacturing,Vendor intent only,fresh,89,challenger_model,16.0,0,51.6,0,0.0755838240105348
+ACC-01157,Suspect,Financial Services,Active evaluation,aging,130,challenger_model,17.0,6,13.3,3,0.0742399253387425
+ACC-00492,Suspect,Retail,Active evaluation,fresh,0,challenger_model,18.0,6,,2,0.07238862700438785
+ACC-00431,Prospect,Manufacturing,Self-directed research,fresh,73,challenger_model,19.0,6,,0,0.07158461603440144
+ACC-00398,Suspect,Manufacturing,Active evaluation,aging,129,challenger_model,20.0,4,,3,0.07033695634946249
+ACC-00264,Suspect,Manufacturing,Active evaluation,fresh,45,challenger_model,21.0,0,37.3,2,0.06427785553527147
+ACC-00191,Prospect,Professional Services,Vendor intent only,fresh,40,challenger_model,22.0,1,55.4,0,0.06253597141630658
+ACC-00392,Prospect,Retail,Self-directed research,aging,171,challenger_model,23.0,6,47.8,0,0.06009750825384082
+ACC-01227,Suspect,Retail,Stalled trial,aging,177,challenger_model,24.0,3,27.4,0,0.05695528772983976
+ACC-00284,Suspect,Manufacturing,Stalled trial,fresh,64,challenger_model,25.0,0,,0,0.05691834169751893
+ACC-00011,Suspect,Manufacturing,Stalled trial,aging,148,challenger_model,26.0,7,,0,0.05665453010380998
+ACC-00531,Prospect,Software,Active evaluation,fresh,89,challenger_model,27.0,0,,2,0.05536399783101281
+ACC-00418,Suspect,Financial Services,Stalled trial,aging,180,challenger_model,28.0,0,,0,0.05528765249595287
+ACC-01290,Suspect,Professional Services,Self-directed research,aging,111,challenger_model,29.0,7,38.1,0,0.054122112913932555
+ACC-01442,Prospect,Healthcare,Self-directed research,fresh,36,challenger_model,30.0,7,30.5,0,0.05097705590606378
+ACC-01496,Former Customer,Retail,Self-directed research,aging,113,champion_web_touchpoints,1.0,13,38.3,0,0.1093178941909934
+ACC-00100,Suspect,Software,Self-directed research,aging,94,champion_web_touchpoints,2.0,12,41.9,0,0.11292289808768276
+ACC-01043,Former Customer,Software,Self-directed research,fresh,43,champion_web_touchpoints,3.0,10,14.3,0,0.08266988385239853
+ACC-00728,Prospect,Software,Self-directed research,fresh,73,champion_web_touchpoints,4.0,10,8.9,0,0.11565648147974569
+ACC-01008,Prospect,Professional Services,Self-directed research,fresh,79,champion_web_touchpoints,5.0,10,,0,0.08684647485124945
+ACC-00758,Suspect,Professional Services,Self-directed research,fresh,62,champion_web_touchpoints,6.0,9,,0,0.09410274838523036
+ACC-00629,Prospect,Retail,Self-directed research,fresh,31,champion_web_touchpoints,7.0,9,,0,0.07502559996471315
+ACC-00479,Prospect,Manufacturing,Self-directed research,aging,100,champion_web_touchpoints,8.0,8,26.5,0,0.0663891527055778
+ACC-01411,Prospect,Retail,Self-directed research,fresh,69,champion_web_touchpoints,9.0,8,22.3,0,0.07954199806076186
+ACC-00233,Prospect,Manufacturing,Self-directed research,aging,161,champion_web_touchpoints,10.0,8,22.1,0,0.07996952485132162
+ACC-01440,Prospect,Manufacturing,Self-directed research,aging,97,champion_web_touchpoints,11.0,8,7.6,0,0.08404799046149894
+ACC-00160,Suspect,Professional Services,Self-directed research,aging,117,champion_web_touchpoints,12.0,8,6.9,0,0.07323581038377505
+ACC-00687,Prospect,Manufacturing,Self-directed research,aging,138,champion_web_touchpoints,13.0,8,,0,0.0663153776279458
+ACC-00700,Suspect,Professional Services,Self-directed research,aging,133,champion_web_touchpoints,14.0,8,,0,0.07297778957086674
+ACC-00533,Prospect,Manufacturing,Self-directed research,fresh,13,champion_web_touchpoints,15.0,7,63.0,0,0.1219406610049066
+ACC-00536,Prospect,Software,Self-directed research,aging,106,champion_web_touchpoints,16.0,7,,0,0.04575404761667955
+ACC-00883,Prospect,Financial Services,Self-directed research,fresh,7,champion_web_touchpoints,17.0,6,,0,0.06231185223008794
+ACC-00802,Prospect,Software,Stalled trial,aging,113,champion_web_touchpoints,18.0,5,50.7,0,0.10216062385316477
+ACC-00268,Former Customer,Retail,Vendor intent only,fresh,33,champion_web_touchpoints,19.0,5,40.6,0,0.05780248533593858
+ACC-01111,Suspect,Manufacturing,Active evaluation,aging,109,champion_web_touchpoints,20.0,4,58.3,2,0.15271838779534938
+ACC-00124,Prospect,Healthcare,Vendor intent only,aging,107,champion_web_touchpoints,21.0,4,44.7,0,0.04725222353561751
+ACC-00558,Prospect,Software,Active evaluation,aging,112,champion_web_touchpoints,22.0,4,40.6,2,0.06256893131831724
+ACC-00285,Suspect,Professional Services,Active evaluation,aging,143,champion_web_touchpoints,23.0,4,36.6,3,0.0706729493953822
+ACC-00525,Prospect,Retail,Active evaluation,fresh,89,champion_web_touchpoints,24.0,4,27.6,3,0.08814372839602577
+ACC-01208,Prospect,Financial Services,Vendor intent only,aging,117,champion_web_touchpoints,25.0,3,47.2,0,0.04725222353561751
+ACC-01429,Suspect,Software,Active evaluation,fresh,38,champion_web_touchpoints,26.0,3,,1,0.08275530760158395
+ACC-01020,Suspect,Manufacturing,Stalled trial,fresh,86,champion_web_touchpoints,27.0,2,17.2,0,0.06191247621078547
+ACC-01337,Prospect,Software,Active evaluation,aging,130,champion_web_touchpoints,28.0,2,15.2,1,0.055794870024035784
+ACC-00686,Prospect,Professional Services,Active evaluation,aging,143,champion_web_touchpoints,29.0,1,,3,0.11125287722673867
+ACC-01064,Prospect,Retail,Active evaluation,aging,94,champion_web_touchpoints,30.0,0,61.7,1,0.18692811910966464
+ACC-00275,Suspect,Healthcare,Vendor intent only,aging,118,eligible_not_reached,,0,46.3,0,0.049379659842334306
+ACC-00345,Suspect,Manufacturing,Self-directed research,aging,92,eligible_not_reached,,6,,0,0.04686504024734423
+ACC-00232,Prospect,Retail,Active evaluation,fresh,59,eligible_not_reached,,0,23.6,3,0.14083021469325982
+ACC-00043,Suspect,Manufacturing,Vendor intent only,fresh,34,eligible_not_reached,,4,43.6,0,0.04796175472597977
+ACC-01352,Former Customer,Financial Services,Stalled trial,aging,96,eligible_not_reached,,0,,0,0.06079311905488056
+ACC-00265,Suspect,Professional Services,Stalled trial,aging,93,eligible_not_reached,,0,,0,0.1221454673454665
+ACC-00889,Prospect,Software,Vendor intent only,fresh,44,eligible_not_reached,,1,42.0,0,0.04725222353561751
+ACC-01201,Prospect,Healthcare,Stalled trial,aging,110,eligible_not_reached,,1,,0,0.05049885106280487
+ACC-00483,Prospect,Professional Services,Stalled trial,fresh,32,eligible_not_reached,,0,14.8,0,0.05893482596998893
+ACC-00420,Prospect,Software,Self-directed research,aging,141,eligible_not_reached,,6,,0,0.04344122402882724
+ACC-00967,Suspect,Manufacturing,Self-directed research,aging,96,eligible_not_reached,,6,,0,0.04542453825799201
+ACC-00833,Prospect,Software,Vendor intent only,fresh,67,eligible_not_reached,,0,49.6,0,0.05615516210210596
+ACC-00564,Prospect,Professional Services,Active evaluation,aging,104,holdout,,0,,4,0.06038799011329074
+ACC-00082,Prospect,Professional Services,Vendor intent only,fresh,81,holdout,,0,53.3,0,0.09421547420149011
+ACC-00086,Prospect,Professional Services,Active evaluation,aging,109,holdout,,4,17.9,3,0.06541165661116945
+ACC-00041,Prospect,Professional Services,Active evaluation,aging,123,holdout,,3,12.1,1,0.07006174329264118
+ACC-01151,Prospect,Retail,Active evaluation,fresh,61,holdout,,0,8.0,2,0.06909317629678764
+ACC-01459,Suspect,Software,Vendor intent only,aging,93,holdout,,2,40.7,0,0.06935069797198619
+ACC-00552,Prospect,Software,Active evaluation,fresh,82,holdout,,2,10.1,2,0.06781443943149847
+ACC-01404,Suspect,Software,Stalled trial,aging,105,holdout,,9,,0,0.08423324074642272
+ACC-00501,Suspect,Financial Services,Self-directed research,aging,129,holdout,,6,23.8,0,0.07643744130444104
+ACC-01100,Prospect,Software,Self-directed research,fresh,71,holdout,,9,30.7,0,0.07562761093968497
+ACC-00887,Prospect,Manufacturing,Vendor intent only,aging,98,holdout,,0,58.1,0,0.07770539894494245
+ACC-00577,Suspect,Professional Services,Self-directed research,fresh,80,holdout,,6,,0,0.041338834009766186
+ACC-00200,Prospect,Retail,Active evaluation,aging,116,holdout,,6,43.7,3,0.08338605388980742
+ACC-01073,Prospect,Healthcare,No usable evidence,aging,112,not_worked,,2,,0,0.04088057695028009
+ACC-01319,Prospect,Retail,Evidence expired,expired,351,not_worked,,5,,0,0.04088057695028009
+ACC-00144,Prospect,Financial Services,Evidence expired,expired,292,not_worked,,6,19.5,0,0.05009602515238582
+ACC-00270,Suspect,Financial Services,No usable evidence,aging,95,not_worked,,2,12.0,0,0.08755912602863473
+ACC-01192,Prospect,Software,No usable evidence,aging,120,not_worked,,3,18.8,0,0.04957583762372842
+ACC-00272,Prospect,Financial Services,Evidence expired,expired,555,not_worked,,6,44.2,0,0.05019108787490342
+ACC-00614,Prospect,Professional Services,No usable evidence,fresh,83,not_worked,,5,,0,0.039889252851696824
+ACC-00602,Prospect,Financial Services,No usable evidence,aging,152,not_worked,,3,,0,0.04211633736574739
+ACC-00369,Prospect,Healthcare,Evidence expired,expired,454,not_worked,,0,20.3,0,0.05076245225660727
+ACC-00295,Prospect,Manufacturing,No usable evidence,aging,102,not_worked,,1,37.2,0,0.049173324573055385
+ACC-00109,Suspect,Manufacturing,Evidence expired,expired,618,not_worked,,0,21.9,0,0.05128539230810937
+ACC-00806,Prospect,Healthcare,No usable evidence,aging,130,not_worked,,3,26.0,0,0.06404574899000844
+ACC-00289,Prospect,Healthcare,Evidence expired,expired,407,not_worked,,5,19.4,0,0.048354854709791256
+ACC-00935,Suspect,Manufacturing,Evidence expired,expired,234,not_worked,,2,,0,0.10240259693077054
+ACC-01414,Prospect,Manufacturing,No usable evidence,aging,115,not_worked,,0,23.5,0,0.07633136106572597
+ACC-00461,Suspect,Professional Services,Evidence expired,expired,247,not_worked,,10,,0,0.07560638561495713
+ACC-00763,Suspect,Healthcare,Evidence expired,expired,224,not_worked,,4,,0,0.04088057695028009
+ACC-00481,Former Customer,Healthcare,No usable evidence,aging,103,not_worked,,0,,0,0.0473981123071941
+ACC-00313,Prospect,Retail,No usable evidence,aging,91,not_worked,,4,,0,0.04533729386290235
+ACC-00789,Suspect,Professional Services,Evidence expired,expired,305,not_worked,,0,53.3,0,0.05637843055562307
+ACC-01145,Prospect,Manufacturing,Evidence expired,expired,304,not_worked,,2,33.5,0,0.0449628667716611
+ACC-00561,Prospect,Professional Services,Evidence expired,expired,437,not_worked,,4,13.7,0,0.04545347414143639
+ACC-00049,Prospect,Financial Services,No usable evidence,aging,101,not_worked,,0,12.1,0,0.05066287025632632
+ACC-01025,Prospect,Financial Services,No usable evidence,aging,95,not_worked,,0,,0,0.041674142888495504
+ACC-00730,Suspect,Financial Services,Evidence expired,expired,302,not_worked,,10,41.2,0,0.09757081236463522
+ACC-00236,Prospect,Retail,No usable evidence,aging,122,not_worked,,4,,0,0.041921144569072595
+ACC-01229,Prospect,Software,No usable evidence,fresh,83,not_worked,,5,12.0,0,0.0564704421190701
+ACC-00980,Suspect,Retail,No usable evidence,aging,138,not_worked,,0,20.3,0,0.05053377622921997
+ACC-00550,Suspect,Professional Services,No usable evidence,aging,94,not_worked,,2,7.5,0,0.055462798655196405
+ACC-00414,Prospect,Financial Services,No usable evidence,aging,105,not_worked,,0,,0,0.07757703759970261
+ACC-00839,Prospect,Manufacturing,No usable evidence,aging,112,not_worked,,1,9.8,0,0.08920446052655882
+ACC-00376,Former Customer,Financial Services,No usable evidence,fresh,83,not_worked,,0,29.2,0,0.04706033064906182
+ACC-00449,Prospect,Manufacturing,Evidence expired,expired,378,not_worked,,3,,0,0.04149859991687924
+ACC-00910,Prospect,Healthcare,Evidence expired,expired,384,not_worked,,1,47.5,0,0.04725222353561751
+ACC-00299,Suspect,Software,Evidence expired,expired,329,not_worked,,0,,0,0.05402246211682925
+ACC-00267,Former Customer,Financial Services,No usable evidence,aging,115,not_worked,,0,,0,0.043544776166441895
+ACC-01282,Prospect,Professional Services,No usable evidence,aging,103,not_worked,,1,,0,0.040121218294204015
+ACC-00438,Prospect,Retail,Evidence expired,expired,639,not_worked,,1,4.3,0,0.06508885191105332
+ACC-01491,Prospect,Retail,Evidence expired,expired,290,not_worked,,0,33.2,3,0.20939284337910957
+ACC-00273,Former Customer,Professional Services,Evidence expired,expired,464,not_worked,,0,25.6,0,0.04139031485025373
+ACC-00972,Suspect,Retail,No usable evidence,fresh,62,not_worked,,4,,0,0.03972853515385622
+ACC-00116,Prospect,Healthcare,Evidence expired,expired,647,not_worked,,2,42.5,0,0.048446781882751117
+ACC-00130,Prospect,Healthcare,No usable evidence,aging,149,not_worked,,1,,0,0.04211633736574739
+ACC-00476,Suspect,Financial Services,No usable evidence,aging,131,not_worked,,2,17.6,0,0.04501104925329573
+ACC-00287,Prospect,Professional Services,Evidence expired,expired,298,not_worked,,0,,0,0.039653727681091884
+ACC-00570,Prospect,Manufacturing,No usable evidence,aging,105,not_worked,,0,,0,0.09539632839806324
+ACC-00112,Prospect,Financial Services,No usable evidence,fresh,81,not_worked,,2,15.0,0,0.06979299013168544
+ACC-00908,Suspect,Financial Services,Evidence expired,expired,525,not_worked,,0,14.4,0,0.06250432815985645
+ACC-00065,Suspect,Healthcare,Evidence expired,expired,260,not_worked,,13,8.1,0,0.13663723152019597
+ACC-00334,Prospect,Professional Services,No usable evidence,aging,115,not_worked,,4,24.9,0,0.03889707325698896
+ACC-01038,Prospect,Professional Services,Evidence expired,expired,273,not_worked,,7,19.5,0,0.051480062756581235
+ACC-01263,Former Customer,Software,No usable evidence,fresh,67,not_worked,,0,30.4,0,0.045742444853988935
+ACC-00707,Prospect,Manufacturing,No usable evidence,fresh,71,not_worked,,1,33.0,0,0.0449628667716611
+ACC-00371,Former Customer,Financial Services,Evidence expired,expired,256,not_worked,,8,63.9,2,0.20447911195127128
+ACC-00541,Suspect,Manufacturing,No usable evidence,aging,101,not_worked,,1,31.5,0,0.04631195067318344
+ACC-00015,Prospect,Software,No usable evidence,fresh,83,not_worked,,4,,0,0.06404574899000844
+ACC-00824,Former Customer,Retail,Evidence expired,expired,217,not_worked,,0,,0,0.04354866039399014
+ACC-01019,Prospect,Manufacturing,No usable evidence,aging,130,not_worked,,0,7.7,0,0.11588595292577854
+ACC-00690,Prospect,Retail,No usable evidence,fresh,75,not_worked,,0,,0,0.08355112935570029
+ACC-01339,Prospect,Healthcare,Evidence expired,expired,240,not_worked,,3,70.1,0,0.11189756550402105
+ACC-01266,Suspect,Manufacturing,No usable evidence,fresh,48,not_worked,,5,38.9,0,0.049173324573055385
+ACC-01155,Prospect,Retail,No usable evidence,fresh,30,not_worked,,1,23.5,0,0.11569926762188526
+ACC-00873,Prospect,Professional Services,Evidence expired,expired,211,not_worked,,11,,0,0.09678499033697463
+ACC-00631,Prospect,Software,Evidence expired,expired,211,not_worked,,8,,0,0.07656075349865811
+ACC-00718,Prospect,Manufacturing,Evidence expired,expired,224,not_worked,,2,70.2,0,0.07784778767648635
+ACC-00400,Suspect,Software,No usable evidence,fresh,86,not_worked,,0,24.2,0,0.1521825408659366
+ACC-00021,Prospect,Professional Services,No usable evidence,aging,99,not_worked,,0,,0,0.039653727681091884
+ACC-00537,Prospect,Professional Services,Evidence expired,expired,417,not_worked,,2,9.9,0,0.046148349023860266
+ACC-00657,Prospect,Financial Services,Evidence expired,expired,305,not_worked,,8,24.2,0,0.14383239787817576
+ACC-00697,Former Customer,Financial Services,Evidence expired,expired,539,not_worked,,3,,0,0.04146825696219563
+ACC-00870,Suspect,Software,No usable evidence,aging,127,not_worked,,3,31.7,0,0.05552714020210112
+ACC-01212,Prospect,Software,No usable evidence,fresh,86,not_worked,,1,8.1,0,0.049936573321390496
+ACC-00864,Suspect,Retail,No usable evidence,fresh,3,not_worked,,0,,0,0.041674142888495504
+ACC-01434,Suspect,Financial Services,Evidence expired,expired,198,not_worked,,0,25.0,0,0.05402246211682925
+ACC-01464,Suspect,Professional Services,No usable evidence,fresh,66,not_worked,,4,19.0,0,0.047191202610269586
+ACC-01257,Suspect,Financial Services,Evidence expired,expired,421,not_worked,,0,37.6,0,0.04816326366723395
+ACC-00940,Former Customer,Financial Services,No usable evidence,fresh,86,not_worked,,0,,0,0.04349520426730124
+ACC-00527,Suspect,Retail,Evidence expired,expired,343,not_worked,,0,30.7,0,0.09929880086327554
+ACC-00018,Prospect,Retail,Evidence expired,expired,568,not_worked,,1,,0,0.04088057695028009
+ACC-01334,Suspect,Retail,Evidence expired,expired,281,not_worked,,0,55.0,0,0.08175445106980246
+ACC-00776,Suspect,Financial Services,No usable evidence,aging,118,not_worked,,0,31.1,0,0.05839778385725003
+ACC-00423,Former Customer,Financial Services,No usable evidence,aging,95,not_worked,,0,11.0,0,0.04941650725461197
+ACC-00416,Prospect,Manufacturing,No usable evidence,fresh,70,not_worked,,0,27.4,0,0.046934837501033125
+ACC-00625,Prospect,Software,No usable evidence,fresh,62,not_worked,,0,,0,0.041674142888495504
+ACC-00498,Prospect,Financial Services,Evidence expired,expired,263,not_worked,,1,25.7,3,0.057175315707558697
+ACC-00237,Suspect,Software,No usable evidence,fresh,83,not_worked,,2,,0,0.041921144569072595
+ACC-00362,Suspect,Financial Services,No usable evidence,fresh,75,not_worked,,0,15.9,0,0.0486749335358182
+ACC-00228,Prospect,Healthcare,No usable evidence,fresh,72,not_worked,,0,,0,0.042932817864562246
+ACC-00539,Prospect,Retail,No usable evidence,fresh,73,not_worked,,0,,0,0.04187260651576102
+ACC-00768,Prospect,Manufacturing,Evidence expired,expired,213,not_worked,,14,,0,0.1093010022519275
+ACC-00208,Prospect,Healthcare,Evidence expired,expired,384,not_worked,,3,,0,0.054188462657601535
+ACC-01027,Prospect,Retail,Evidence expired,expired,347,not_worked,,2,,0,0.04088057695028009
+ACC-00752,Suspect,Professional Services,No usable evidence,aging,133,not_worked,,4,30.8,0,0.043172154381813155
+ACC-00183,Prospect,Retail,Evidence expired,expired,447,not_worked,,0,67.8,0,0.09390799678253292
+ACC-01092,Prospect,Retail,Evidence expired,expired,183,not_worked,,0,,0,0.041674142888495504
+ACC-00800,Suspect,Retail,Evidence expired,expired,360,not_worked,,6,31.8,0,0.0458414895354208
+ACC-01385,Prospect,Professional Services,No usable evidence,fresh,0,not_worked,,1,26.2,0,0.03889707325698896
+ACC-00778,Prospect,Software,Evidence expired,expired,675,not_worked,,0,9.5,0,0.050896603887925856
+ACC-00966,Prospect,Retail,Evidence expired,expired,207,not_worked,,8,51.6,0,0.13351038899325313
+ACC-00682,Former Customer,Healthcare,Evidence expired,expired,383,not_worked,,2,31.2,0,0.05936432942600208
+ACC-01185,Former Customer,Manufacturing,No usable evidence,fresh,69,not_worked,,0,24.8,0,0.04553259304095147
+ACC-00042,Prospect,Software,Evidence expired,expired,617,not_worked,,1,34.0,4,0.08824699546555363
+ACC-01299,Suspect,Retail,Evidence expired,expired,185,not_worked,,1,32.1,0,0.04299880193329349
+ACC-00359,Former Customer,Financial Services,No usable evidence,aging,94,not_worked,,0,7.5,0,0.05614273861928683
+ACC-01293,Suspect,Retail,Evidence expired,expired,224,not_worked,,0,22.0,0,0.052040903669537605
+ACC-00876,Prospect,Financial Services,No usable evidence,aging,94,not_worked,,2,,0,0.042164407031944365
+ACC-01235,Prospect,Healthcare,No usable evidence,aging,147,not_worked,,4,,0,0.04211633736574739
+ACC-01269,Suspect,Manufacturing,Evidence expired,expired,598,not_worked,,4,15.2,0,0.06040697035214475
+ACC-00701,Prospect,Financial Services,No usable evidence,fresh,69,not_worked,,3,39.0,0,0.04274989369118982
+ACC-00619,Prospect,Financial Services,Evidence expired,expired,311,not_worked,,0,47.5,0,0.044887585320497324
+ACC-00901,Prospect,Financial Services,No usable evidence,aging,117,not_worked,,1,,0,0.04211633736574739
+ACC-01193,Former Customer,Professional Services,No usable evidence,fresh,87,not_worked,,3,33.2,0,0.04187422559363654
+ACC-01349,Suspect,Manufacturing,No usable evidence,fresh,89,not_worked,,2,35.9,0,0.04796175472597977
+ACC-00402,Prospect,Professional Services,No usable evidence,aging,145,not_worked,,0,,0,0.038534870243063554
+ACC-00366,Suspect,Professional Services,No usable evidence,aging,169,not_worked,,5,11.7,0,0.05245428813947127
+ACC-00080,Former Customer,Manufacturing,No usable evidence,fresh,79,not_worked,,5,14.7,0,0.0470583256440241
+ACC-01225,Prospect,Financial Services,No usable evidence,fresh,53,not_worked,,4,13.4,0,0.04657637152526574
+ACC-00470,Suspect,Retail,No usable evidence,fresh,88,not_worked,,0,,0,0.041674142888495504
+ACC-00504,Prospect,Software,Evidence expired,expired,591,not_worked,,1,,0,0.04088057695028009
+ACC-00805,Prospect,Financial Services,Evidence expired,expired,285,not_worked,,0,,0,0.041674142888495504
+ACC-00617,Prospect,Retail,Evidence expired,expired,377,not_worked,,2,31.2,0,0.03915665610199495
+ACC-00586,Prospect,Healthcare,No usable evidence,aging,157,not_worked,,3,27.2,0,0.045573828573704685
+ACC-01354,Former Customer,Financial Services,No usable evidence,aging,113,not_worked,,0,,0,0.04349520426730124
+ACC-00433,Former Customer,Manufacturing,Evidence expired,expired,515,not_worked,,5,35.8,1,0.05675056282920454
+ACC-00962,Prospect,Software,Evidence expired,expired,321,not_worked,,1,57.9,3,0.09170971703162659
+ACC-00093,Prospect,Healthcare,Evidence expired,expired,403,not_worked,,1,27.9,0,0.04429563603191208
+ACC-00315,Suspect,Retail,No usable evidence,fresh,75,not_worked,,4,,0,0.062491824676382424
+ACC-00288,Suspect,Manufacturing,No usable evidence,fresh,67,not_worked,,3,30.3,0,0.04604590978124484
+ACC-00386,Prospect,Healthcare,Evidence expired,expired,202,not_worked,,2,,0,0.04318694349159036
+ACC-00958,Former Customer,Manufacturing,Evidence expired,expired,409,not_worked,,0,,0,0.11189924570400157
+ACC-01340,Prospect,Manufacturing,No usable evidence,aging,147,not_worked,,2,22.6,0,0.055681577078425734
+ACC-01415,Prospect,Professional Services,Evidence expired,expired,437,not_worked,,5,,0,0.0978322737413732
+ACC-01165,Prospect,Healthcare,No usable evidence,aging,120,not_worked,,3,,0,0.04211633736574739
+ACC-01386,Suspect,Healthcare,Evidence expired,expired,355,not_worked,,9,36.3,0,0.0934513979973762
+ACC-01416,Prospect,Professional Services,Evidence expired,expired,189,not_worked,,7,30.5,0,0.07104518709883523
+ACC-00067,Prospect,Retail,Evidence expired,expired,183,not_worked,,0,7.2,0,0.0575535356773308
+ACC-00597,Suspect,Retail,Evidence expired,expired,453,not_worked,,1,,0,0.04203954397404417
+ACC-00732,Suspect,Software,Evidence expired,expired,474,not_worked,,3,,0,0.04211633736574739
+ACC-00735,Prospect,Financial Services,Evidence expired,expired,350,not_worked,,1,,0,0.07056994818026825
+ACC-01144,Suspect,Software,No usable evidence,fresh,35,not_worked,,3,,0,0.04318694349159036
+ACC-01287,Suspect,Financial Services,No usable evidence,fresh,37,not_worked,,3,,0,0.04211633736574739
+ACC-01289,Prospect,Financial Services,No usable evidence,fresh,46,not_worked,,0,,0,0.08355112935570029
+ACC-00702,Prospect,Professional Services,Evidence expired,expired,351,not_worked,,5,41.9,0,0.0449740672629575
+ACC-01178,Prospect,Manufacturing,No usable evidence,aging,96,not_worked,,4,,0,0.0425542006373096
+ACC-01164,Suspect,Retail,No usable evidence,aging,156,not_worked,,0,26.6,0,0.0440931309640776
+ACC-00717,Prospect,Healthcare,No usable evidence,aging,143,not_worked,,1,,0,0.041921144569072595
+ACC-00260,Prospect,Financial Services,Evidence expired,expired,427,not_worked,,12,30.8,0,0.1061160830407632
+ACC-00323,Prospect,Healthcare,Evidence expired,expired,264,not_worked,,9,,0,0.07955427291334784
+ACC-00070,Prospect,Software,No usable evidence,aging,124,not_worked,,0,7.1,0,0.05754847747439209
+ACC-01373,Suspect,Software,Evidence expired,expired,184,not_worked,,0,,0,0.03963352367175379
+ACC-00161,Former Customer,Professional Services,No usable evidence,fresh,71,not_worked,,5,,0,0.04060192462864469
+ACC-00205,Suspect,Retail,Evidence expired,expired,419,not_worked,,5,63.3,0,0.12890521444477065
+ACC-00960,Suspect,Healthcare,No usable evidence,fresh,89,not_worked,,0,20.5,0,0.04928605422917332
+ACC-01091,Prospect,Professional Services,Evidence expired,expired,457,not_worked,,0,19.5,1,0.06296333076285823
+ACC-01353,Suspect,Financial Services,Evidence expired,expired,269,not_worked,,6,,0,0.04344122402882724
+ACC-00748,Prospect,Professional Services,No usable evidence,aging,137,not_worked,,5,16.3,0,0.04412430729869489
+ACC-00186,Suspect,Manufacturing,Evidence expired,expired,590,not_worked,,7,24.6,0,0.06610790942333937
+ACC-00941,Prospect,Professional Services,No usable evidence,fresh,84,not_worked,,0,,0,0.039653727681091884
+ACC-00828,Prospect,Healthcare,No usable evidence,fresh,60,not_worked,,0,38.8,0,0.10121894180391575
+ACC-01333,Suspect,Manufacturing,No usable evidence,aging,100,not_worked,,0,,0,0.07499235535523835
+ACC-00659,Suspect,Financial Services,No usable evidence,aging,130,not_worked,,1,,0,0.04088057695028009
+ACC-00900,Suspect,Retail,No usable evidence,aging,93,not_worked,,0,,0,0.041725458541508297
+ACC-01456,Prospect,Manufacturing,No usable evidence,aging,96,not_worked,,0,33.4,0,0.047152226083723534
+ACC-00581,Suspect,Software,No usable evidence,aging,137,not_worked,,5,,0,0.07055151330668906
+ACC-01177,Former Customer,Retail,Evidence expired,expired,239,not_worked,,1,31.5,0,0.06870148587318814
+ACC-00095,Suspect,Retail,No usable evidence,fresh,32,not_worked,,0,,0,0.042932817864562246
+ACC-00898,Prospect,Retail,Evidence expired,expired,214,not_worked,,0,,0,0.04486286529064051
+ACC-00906,Former Customer,Manufacturing,No usable evidence,aging,147,not_worked,,5,14.6,0,0.04727625781623266
+ACC-00587,Former Customer,Healthcare,No usable evidence,aging,132,not_worked,,0,30.1,0,0.048250283531930296
+ACC-00151,Suspect,Financial Services,Evidence expired,expired,408,not_worked,,0,,0,0.041674142888495504
+ACC-00779,Suspect,Software,No usable evidence,aging,96,not_worked,,4,30.3,0,0.04672803734251503
+ACC-00317,Prospect,Healthcare,No usable evidence,fresh,74,not_worked,,0,29.8,0,0.04623976034430188
+ACC-01168,Former Customer,Software,Evidence expired,expired,260,not_worked,,3,,0,0.04266850533320726
+ACC-00150,Prospect,Financial Services,No usable evidence,aging,107,not_worked,,0,16.4,0,0.050213089907480135
+ACC-01382,Prospect,Healthcare,Evidence expired,expired,335,not_worked,,2,23.9,0,0.11601435870713352
+ACC-00175,Former Customer,Professional Services,No usable evidence,aging,98,not_worked,,0,24.6,0,0.10628786068898238
+ACC-00421,Suspect,Software,Evidence expired,expired,249,not_worked,,0,30.1,0,0.09226289219416876
+ACC-01300,Prospect,Financial Services,Evidence expired,expired,253,not_worked,,6,,0,0.04364317219105336
+ACC-01326,Former Customer,Retail,Evidence expired,expired,432,not_worked,,1,22.5,0,0.08733723282712451
+ACC-01135,Prospect,Retail,Evidence expired,expired,192,not_worked,,0,47.7,0,0.05750024955761577
+ACC-00624,Suspect,Professional Services,Evidence expired,expired,460,not_worked,,0,26.5,0,0.039653727681091884
+ACC-00467,Prospect,Healthcare,No usable evidence,aging,135,not_worked,,3,,0,0.04088057695028009
+ACC-00429,Suspect,Financial Services,No usable evidence,aging,99,not_worked,,0,27.8,0,0.04514835308398433
+ACC-00358,Prospect,Financial Services,No usable evidence,aging,135,not_worked,,0,,0,0.04402322521522538
+ACC-00633,Prospect,Professional Services,No usable evidence,fresh,68,not_worked,,3,30.3,0,0.03807069756638674
+ACC-00001,Suspect,Software,No usable evidence,fresh,38,not_worked,,3,33.8,0,0.04424130540265227
+ACC-00077,Prospect,Software,Evidence expired,expired,457,not_worked,,6,,0,0.04364317219105336
+ACC-00832,Prospect,Manufacturing,No usable evidence,fresh,52,not_worked,,0,14.6,0,0.11024819159307937
+ACC-01495,Suspect,Financial Services,Evidence expired,expired,518,not_worked,,5,26.7,0,0.04424130540265227
+ACC-00808,Prospect,Retail,Evidence expired,expired,317,not_worked,,7,28.8,0,0.04949474169780407
+ACC-00669,Suspect,Professional Services,Evidence expired,expired,200,not_worked,,0,,0,0.039653727681091884
+ACC-01432,Suspect,Retail,Evidence expired,expired,269,not_worked,,5,18.8,0,0.0775199048887803
+ACC-00122,Prospect,Manufacturing,No usable evidence,fresh,38,not_worked,,5,,0,0.14821040002222632
+ACC-00471,Prospect,Financial Services,No usable evidence,aging,97,not_worked,,0,37.9,0,0.04816326366723395
+ACC-01033,Suspect,Healthcare,No usable evidence,aging,109,not_worked,,0,1.7,0,0.05818866319005222
+ACC-01383,Former Customer,Professional Services,No usable evidence,aging,125,not_worked,,1,,0,0.04060192462864469
+ACC-01271,Prospect,Healthcare,No usable evidence,aging,113,not_worked,,0,26.5,0,0.04402322521522538
+ACC-01026,Prospect,Professional Services,No usable evidence,fresh,65,not_worked,,5,,0,0.05250022646630769
+ACC-00722,Suspect,Manufacturing,Evidence expired,expired,469,not_worked,,0,27.5,0,0.04834438472346346
+ACC-00146,Prospect,Manufacturing,Evidence expired,expired,192,not_worked,,3,4.4,0,0.1216575438564018
+ACC-01045,Suspect,Healthcare,No usable evidence,aging,109,not_worked,,0,27.6,0,0.04197278376367591
+ACC-00136,Suspect,Financial Services,Evidence expired,expired,474,not_worked,,4,15.0,0,0.043009661004727764
+ACC-00646,Prospect,Manufacturing,Evidence expired,expired,272,not_worked,,3,,0,0.14821040002222632
+ACC-00803,Prospect,Financial Services,Evidence expired,expired,245,not_worked,,1,18.2,0,0.04775470041351147
+ACC-00598,Suspect,Software,Evidence expired,expired,588,not_worked,,0,25.2,0,0.04402322521522538
+ACC-00131,Prospect,Healthcare,Evidence expired,expired,494,not_worked,,0,,0,0.041674142888495504
+ACC-00852,Prospect,Financial Services,Evidence expired,expired,344,not_worked,,0,29.7,0,0.04509704172765393
+ACC-00033,Prospect,Professional Services,Evidence expired,expired,300,not_worked,,5,,0,0.03894510831852599
+ACC-00934,Prospect,Retail,Evidence expired,expired,296,not_worked,,7,11.2,0,0.0633673830547969
+ACC-01377,Prospect,Software,No usable evidence,aging,115,not_worked,,3,,0,0.05300676339230777
+ACC-01428,Prospect,Healthcare,No usable evidence,aging,137,not_worked,,1,,0,0.04088057695028009
+ACC-00453,Former Customer,Professional Services,No usable evidence,aging,136,not_worked,,1,29.1,0,0.043994773562994506
+ACC-01311,Prospect,Retail,No usable evidence,fresh,66,not_worked,,0,,0,0.0427340098176761
+ACC-01214,Former Customer,Software,No usable evidence,aging,132,not_worked,,2,,0,0.07353761696611616
+ACC-01021,Prospect,Retail,Evidence expired,expired,290,not_worked,,8,39.3,0,0.09493761786388115

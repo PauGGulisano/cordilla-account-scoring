@@ -1,0 +1,34 @@
+{
+  "A_active_evaluation": {
+    "hypothesis": "Someone inside the account is using the product without a commercial conversation having happened. The evaluation is real but unowned.",
+    "opening_angle": "Ask what they are trying to get working, not whether they want a demo. They have already seen the product.",
+    "disqualify_if": "The active users are all from one email domain unrelated to the account, or the trial has had no session in the last 30 days.",
+    "confidence": "medium",
+    "caveat": "Evidence is a 90-day window ending at a snapshot now 106 days old; only 41.7% of this cohort is under 90 days, so treat the activity as historical.",
+    "_source": "stub"
+  },
+  "B_stalled_trial": {
+    "hypothesis": "Intent was high enough to sign up and something blocked it before first use. The blocker is usually setup, procurement or a missing integration, not price.",
+    "opening_angle": "Open on the blocker directly. Reference the signup, ask what got in the way, offer to remove it.",
+    "disqualify_if": "The trial signup was a personal or throwaway email address, or the account already evaluated and formally chose a competitor.",
+    "confidence": "low",
+    "caveat": "Evidence is a 90-day window ending at a snapshot now 100 days old; only 33.3% of this cohort is under 90 days, so treat the activity as historical.",
+    "_source": "stub"
+  },
+  "C_self_directed_research": {
+    "hypothesis": "Sustained first-party web activity with no trial and no rep contact. Someone is researching the category and has not raised their hand.",
+    "opening_angle": "Lead with the specific problem the researched pages address. Do not reference the browsing itself.",
+    "disqualify_if": "Touchpoints are concentrated on careers or press pages, or trace to an existing customer's employees.",
+    "confidence": "low",
+    "caveat": "Evidence is a 90-day window ending at a snapshot now 93 days old; only 40.6% of this cohort is under 90 days, so treat the activity as historical.",
+    "_source": "stub"
+  },
+  "D_vendor_intent_only": {
+    "hypothesis": "A third-party vendor reports in-market signal with nothing first-party to corroborate it. This is the weakest cohort here and should be treated as a hypothesis about the data, not the account.",
+    "opening_angle": "Treat as research, not outreach. Verify there is a real initiative before spending a call on it.",
+    "disqualify_if": "No first-party activity of any kind appears within 14 days of the vendor's intent spike.",
+    "confidence": "low",
+    "caveat": "Evidence is a 90-day window ending at a snapshot now 93 days old; only 47.1% of this cohort is under 90 days, so treat the activity as historical.",
+    "_source": "stub"
+  }
+}
