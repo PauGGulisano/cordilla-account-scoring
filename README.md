@@ -1,4 +1,16 @@
-# Cordilla Systems, Model Audit & AI-Assisted Serving Exercise
+# Cordilla Systems — account scoring audit & AI-assisted serving
+
+Response to the AI Transformation Analyst take-home. The short version:
+
+> The model has real but weak signal (honest AUC 0.567, not the 0.759 it looks
+> like in-sample). On cold, untouched accounts — the population it would
+> actually be pointed at — it performs **at chance**, and sorting by a single
+> column already in Salesforce beats it in 20 of 20 repeats. **I would not ship
+> its scores.** What I would ship is in `serving/`: a weekly cohort worklist
+> that runs the model as a measured challenger instead of a source of truth.
+
+Start with **[PROPOSAL.md](PROPOSAL.md)**. **[RESEARCH-LOG.md](RESEARCH-LOG.md)**
+is the working log, including the two places I was wrong and corrected myself.
 
 ## Setup
 
@@ -6,35 +18,61 @@
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
 
-Tested against Python 3.11+ with the exact pinned versions above. If you'd rather work in a notebook than plain scripts (either is fine, see the take-home packet), `pip install -r requirements-notebook.txt` instead (adds Jupyter on top of the same pinned core).
+Python 3.11+. Developed against the pinned versions in `requirements.txt`;
+`model.pkl` was pickled with scikit-learn 1.5.2 and also loads under 1.5.1 with
+an `InconsistentVersionWarning`.
 
-Loading the model (already trained, don't retrain it):
+## Running it
 
-    import pickle
-    with open("model/model.pkl", "rb") as f:
-        model = pickle.load(f)
-    # model.predict_proba(df[feature_columns]), feature columns are listed below and in the take-home packet
+Each audit script is standalone and prints what it checked, what it found, and
+the numbers behind it. Findings are greppable — they are prefixed `>> FINDING:`.
 
-Expected feature columns, in the order the model was trained on: `account_type`, `employee_count`, `industry`, `intent_score`, `mql_count_90d`, `trial_started`, `trial_active_users`, `web_touchpoints_90d`, `sales_contacts_90d`. `snapshot_date` and `account_id` are identifiers, not model inputs.
+    cd audit
+    python 01_data_integrity.py     # schema, keys, ranges, time span
+    python 02_label_maturity.py     # 8.4% of labels have an open 90-day window
+    python 03_intent_coverage.py    # 40% missing intent + what median imputation does
+    python 04_split_experiment.py   # random vs out-of-time protocols (my hypothesis fails here)
+    python 05_generalization.py     # the honest number, and the single-column baselines
+    python 06_cold_population.py    # cold accounts only — where the model is at chance
 
-**Treat 2026-08-01 as "today" for this exercise.** Both CSVs are static snapshots generated as of that date. Any recency/age calculation (e.g. "how old is this account's snapshot") should use 2026-08-01 as the reference point, not your actual system clock.
+Steps 4–6 take a minute or two; they fit several hundred small models.
 
-## What's here
+The serving step:
 
-- `model/model.pkl`, a real, already-trained scikit-learn pipeline. Don't retrain it, your job is to understand and audit it, not rebuild it.
-- `data/training_data.csv`, the labeled historical data the model above was actually trained on. Provided so you can audit *how* it was trained, not just what it predicts.
-- `data/accounts_to_score.csv`, an unlabeled batch you'll run the model against as part of the serving step. Don't modify or regenerate either CSV; everyone works from the same files.
-- `audit/`, your model audit (notebook or scripts, your call).
-- `serving/`, your AI-assisted serving step: load the model, score `accounts_to_score.csv`, and do something workflow-shaped with the output.
-- `PROPOSAL.md`, your written design proposal (see the take-home packet for the required sections).
-- `RESEARCH-LOG.md`, your running log as you work: hypotheses, what you tried, dead ends, and specifically what you asked your AI tool and how you used what came back.
+    python serving/build_worklist.py                # writes serving/output/
+    python serving/build_worklist.py --show-prompt  # the exact LLM prompt
+    python serving/build_worklist.py --capacity 40  # different weekly capacity
 
-## Working process
+Sample output is committed at
+**[serving/output/digest.md](serving/output/digest.md)**, so you can read the
+result without running anything.
 
-Commit as you actually go, small, real commits over time, not one commit at the end. We read the commit history as part of how you reason and work, not just the final diff.
+## The AI-assisted step
 
-**We'd genuinely like you to use AI here, assisted coding tools especially (Claude Code, Codex, Cursor, Antigravity, or similar), on your own accounts.** Dialpad doesn't provide one for this exercise. Disclose your actual sessions/prompts in `RESEARCH-LOG.md`, specific enough that we can see what shaped a decision, not a vague "used AI throughout."
+`serving/llm.py` sends **aggregate cohort statistics only** — no account rows,
+no ids, no company names — and gets back a hypothesis, an opening angle, a
+disqualifier, a confidence level and a caveat per cohort. Set `ANTHROPIC_API_KEY`
+and the real call fires; without a key it falls back to a deterministic stub so
+the pipeline runs end to end offline. **The committed output was produced by the
+stub** (marked `"_source": "stub"` in `cohort_plays.json`) — the take-home says a
+documented plug-in point is judged the same as a live call, and the prompt in
+`llm.py` is the actual artefact either way.
 
-## When you're done
+## Two notes on method
 
-Push this to a public git repo and send us the link. That's the submission. The presentation gets scheduled as a separate follow-up after that, not something to prepare beforehand.
+**I did not retrain the model.** `model/model.pkl` is loaded and scored as-is
+everywhere. Audit steps 4–6 fit *spec-identical clones* (`sklearn.base.clone`,
+no tuning, no feature changes) solely to obtain out-of-sample estimates. The
+in-sample/out-of-sample gap is not a property of a fitted object; it can only be
+measured by refitting. Flagged here, in the scripts, and in the proposal.
+
+**"Today" is 2026-08-01**, per the brief, never the system clock. It is defined
+once in `audit/_common.py` and imported everywhere.
+
+## Layout
+
+    audit/            six audit scripts + _common.py (loaders, TODAY, feature list)
+    serving/          cohorts.py, llm.py, build_worklist.py, output/
+    PROPOSAL.md       the four required sections
+    RESEARCH-LOG.md   working log, kept as I went
+    data/, model/     provided, unmodified

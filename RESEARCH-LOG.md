@@ -241,3 +241,136 @@ that way in the room rather than overselling 0.58x.
 model's top accounts" — the audit just showed that is worse than a sort. It has
 to be built so the model is one replaceable input, measured against a live
 baseline, with a holdout. That is what `serving/` now has to do.
+
+## Entry 9 — Building `serving/`, and what the audit forced
+
+The plan before the audit was "cohorts built from the model's top decile, plus a
+holdout." Steps 5 and 6 killed that: you cannot build cohorts from a ranking
+that loses to a sort. So the design changed shape.
+
+**What I asked Claude Code:** *"La auditoría dice 'no embarcar el ranking del
+modelo'. ¿Cómo querés que serving/ trate al modelo?"* — I worked through three
+options (model as measured challenger / model excluded entirely / ensemble with
+the baseline) and took the challenger route. The ensemble option was tempting
+and I rejected it: combining the score with baseline signals is building a new
+model, which the brief explicitly rules out.
+
+**The thing I found while building, not while auditing.** Setting cohort
+thresholds meant looking at the scoring batch directly, and the snapshot ages
+are severe: median 121 days, 42 accounts over a year old, only 8 under 30 days.
+The `*_90d` columns are windows measured backwards from each account's *own*
+snapshot. So for **102 of 300 accounts (34%)** those counts describe a 90-day
+window that closed months ago — median 332 days. "5 web touchpoints" on a
+400-day-old snapshot does not mean anyone is on the site now.
+
+The model cannot see any of this, because `snapshot_date` is not one of its
+inputs (audit step 1). This became the first gate in the serving design and,
+honestly, it is the finding I would lead with in front of a VP: a third of the
+list is not a prioritisation problem, it is expired data.
+
+**Design decisions worth defending:**
+
+- *Cohorts by evidence pattern, not score band.* Rule-based, not clustered, so a
+  rep can hear the rule and tell me it is wrong. That feedback channel is what
+  the previous effort never had.
+- *The LLM gets aggregate stats only* — no rows, no ids, no company names. An
+  LLM handed account rows invents facts about named companies, and one
+  hallucinated detail in front of a rep costs more trust than the list earns.
+  Worst case at cohort level is a weak hypothesis someone can argue with.
+- *Every cohort ships a disqualifier.* One checkable condition that kills the
+  account in under a minute. This is the part I would defend hardest.
+- *Randomise the pools, then rank inside each.* My first version ranked first
+  and split after, which puts the same accounts in both arms and leaves nothing
+  to compare. Caught it while writing `assign_arms()`.
+
+**The power calculation, which I did not expect to be so bleak.** At 30 accounts
+per arm and a 4.7% base rate, each arm expects 1.4 conversions. Detecting a 1.7x
+difference at 80% power needs ~861 accounts per arm — about **29 weeks** of
+accumulation. I put it in the digest deliberately. The failure mode last time
+was someone reading a verdict into an early number, and the honest answer to
+"will this settle it by the QBR?" is no.
+
+**Small correction to my own stub.** First version downgraded every cohort's
+confidence to "low" whenever the cohort was majority-stale. Since every cohort
+in this batch is majority-stale, that flattened all four to "low" and destroyed
+the distinction. Changed to a one-step downgrade — still honest, still ranks
+them.
+
+---
+
+## Entry 10 — Base material for the presentation
+
+Not the presentation. The numbers, claims and assumptions I would stand behind
+in the room, in one place.
+
+### The one-sentence version
+
+Cordilla has a model nobody vouches for; it has real but weak signal, it is at
+chance on exactly the accounts it would be used for, a single existing column
+beats it, and the reason the last effort died is that nobody ever measured it
+against a control — so what I am shipping is the measurement, with the model
+inside it as a challenger.
+
+### The five numbers
+
+| claim | number | where |
+|---|---|---|
+| The advertised performance is in-sample | AUC **0.759** in-sample vs **0.567** honest (CV, sd 0.072) | audit 05 |
+| It loses to one column | top-decile lift **1.12x** vs **1.88x** for `sales_contacts_90d`, 0/20 repeats won | audit 05 |
+| On cold accounts it is at chance | AUC **0.472**, CI [0.30, 0.53]; lift **0.58x** vs **2.83x** for `web_touchpoints_90d` | audit 06 |
+| ~30% of what it knows is prior rep attention | `sales_contacts_90d` = **29.8%** of permutation importance | audit 06 |
+| A third of the live batch is expired | **102 of 300** accounts, median snapshot age **332 days** | serving |
+
+The one for a non-technical room: **in the top 120 accounts, sorting by one
+column finds 14.7 conversions, the model finds 8.7, picking at random finds
+7.8.** No AUC required.
+
+### Two data defects that are real but not the headline
+
+- 101 training rows (8.4%) have an unclosed 90-day window, all recorded as
+  non-converting. Understates the base rate by 8.4% relative.
+- 40% of rows have no intent data; median imputation scores them 1.41x their
+  true rate. Confined to the middle band, not the top decile.
+
+### Where I was wrong
+
+1. **The censoring/protocol hypothesis.** I predicted a random split would
+   flatter the model versus out-of-time. It does not — 0.551 vs 0.568, the
+   out-of-time number is higher. The real gap is in-sample vs *any* holdout.
+   Kept in the repo at `audit/04_split_experiment.py`.
+2. **Tie-breaking.** My first baseline comparison broke ties by dataframe order,
+   which invented signal in the integer-valued columns. Fixed with random
+   tie-breaking; the baselines got weaker and still won.
+
+### Assumptions I am making
+
+- "Today" is 2026-08-01 (given). All ages derive from it.
+- Fitting spec-identical clones is auditing, not retraining. `model.pkl` is
+  never refitted.
+- The label means what its name says: converted within 90 days of snapshot.
+  Finding 1 depends entirely on this.
+- Cohort thresholds (6+ web touchpoints, intent ≥ 40) are calibrated from the
+  training data's cold subset, not chosen for convenience — but they are
+  defaults, not results.
+- `sales_contacts_90d == 0` is my proxy for "untouched". Imperfect: it is a
+  90-day window, so a long-lapsed account looks untouched.
+
+### What I would say if the panel removes a data source
+
+If the intent vendor disappears, very little changes — coverage is flat across
+account size in this file, and `web_touchpoints_90d` (first-party, free) is the
+stronger cold-account signal anyway at 2.83x versus 1.73x. If *web analytics*
+disappears, the design loses its champion ranker and I would fall back to the
+trial-state cohorts, which are small (36 accounts here) but the most
+interpretable. If headcount is cut, the measurement survives and the LLM step is
+the first thing I would drop — the cohorts and the holdout are the load-bearing
+parts, the generated copy is not.
+
+### The uncomfortable question I expect
+
+*"You spent the exercise proving a model does not work. What did you actually
+deliver?"* — A worklist that is better than what reps have today (evidence
+cohorts with disqualifiers, an expired-data gate that removes a third of the
+list), plus the first mechanism this org has had for finding out whether any of
+it works. The last effort shipped a model and learned nothing for two quarters.
+This ships a measurement and learns something in one.
