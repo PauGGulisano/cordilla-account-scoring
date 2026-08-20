@@ -139,3 +139,105 @@ conclusion, that the top decile is the only trustworthy part.
 accounts". In this file coverage is flat across employee-count deciles (53–66%,
 no trend). The documented data-generating story and the file I was handed do not
 agree. I am going with the file.
+
+## Entry 6 — Step 4, my hypothesis fails (`audit/04_split_experiment.py`)
+
+**Hypothesis under test:** the earlier effort died because it was validated with
+a random split, which hides the censoring bias, and production then looked like
+the censored slice.
+
+**Result: wrong, and I am leaving the disproof in the repo.**
+
+| protocol | AUC | top-10% lift |
+|---|---|---|
+| shipped model, in-sample | 0.759 | 4.10x |
+| A: random 70/30, 25 repeats | 0.551 | 1.09x |
+| B: rolling-origin out-of-time, 4 folds | 0.568 | 1.35x |
+| C: rolling-origin, censored rows dropped from test | 0.577 | 1.75x |
+
+Random split gives 0.551, out-of-time gives 0.568. The out-of-time number is
+*higher*. There is no protocol effect to find. Censoring is a real defect but it
+is not what would have killed the earlier launch.
+
+**What is actually there** is much more mundane: the gap is between in-sample
+(0.759) and *any* honest estimate (~0.57). Whoever got excited about this model
+was almost certainly quoting a number measured on rows the model had already
+seen. That fits the folklore better than my story did.
+
+Note on method: this required fitting spec-identical clones
+(`sklearn.base.clone`, nothing tuned). `model/model.pkl` is never refitted — the
+gap between evaluation protocols is not a property of a fitted object, it can
+only be measured by refitting. Declared here and in the proposal.
+
+## Entry 7 — Step 5, the number that decides it (`audit/05_generalization.py`)
+
+Three things, in order.
+
+**Is it overfitting?** On identical fits, train AUC 0.778 vs test AUC 0.587 — a
+gap of +0.19 on a model that is only 40 trees at depth 2. This is a sample-size
+problem (1,200 rows, 78 positives, 9 features), not a hyperparameter problem.
+Tuning will not fix it.
+
+**Is there any signal at all?** Yes. Repeated 5-fold CV AUC is 0.567 (sd 0.072)
+against a permutation null of 0.496, p < 0.05 over 20 label shuffles. I want to
+be fair to whoever built this: it is not a model fitted to noise. But 16% of
+individual folds still land at or below 0.50.
+
+**Does it beat the dumbest alternative?** This is the one that matters, and the
+answer is no. Pooled out-of-fold over all 1,200 rows, 20 repeats:
+
+| ranker | top 5% | top 10% | top 20% |
+|---|---|---|---|
+| **model.pkl (out-of-fold)** | **0.90x** | **1.12x** | **1.24x** |
+| sort by `sales_contacts_90d` | 1.85x | 1.88x | 1.59x |
+| sort by `web_touchpoints_90d` | 1.79x | 1.83x | 1.33x |
+| sort by `intent_score` | 2.05x | 1.54x | 1.41x |
+
+In the top 120 of 1,200 accounts: sorting by one column finds **14.7**
+conversions, the model finds **8.7**, random finds **7.8**. The model loses to
+the single-column sort in **0 of 20** repeats.
+
+**Implementation detail that mattered.** My first version broke ties by
+dataframe order. `sales_contacts_90d` is a small integer with huge tie groups,
+so that silently invented signal in the baselines. Switched to random
+tie-breaking (`np.lexsort` with a random key). The baselines got *weaker* and
+still won.
+
+## Entry 8 — Step 6, the objection I expected the panel to raise (`audit/06_cold_population.py`)
+
+**The objection:** `sales_contacts_90d` is not a fair baseline. Sales contacts
+exist *because* a rep already decided the account was worth calling. It records
+human judgement already applied. And in the scenario — tens of thousands of
+untouched accounts — it is zero for everyone, so it cannot rank anything.
+
+The objection is correct. So I re-ran everything restricted to the 487 cold
+accounts (`sales_contacts_90d == 0`, 23 conversions, base rate 4.72%), dropping
+that column from the baselines.
+
+**The finding got stronger, not weaker:**
+
+- Model out-of-fold AUC on cold accounts: **0.472**, bootstrap CI [0.30, 0.53].
+  At or below chance.
+- Model top-10% lift: **0.58x** — the model's top 49 cold accounts convert
+  *below* the base rate.
+- `web_touchpoints_90d` alone: **2.83x**, CI [1.05, 4.71]. Beats the model in
+  20 of 20 repeats.
+
+**Why.** I measured rather than assumed. Permutation importance on the shipped
+model puts `sales_contacts_90d` at **29.8%** of total positive importance, and
+the cold and touched populations are identical on every other feature (all
+ratios 0.95–1.05). So ~30% of what the model knows is a record of prior rep
+attention, which is unavailable exactly where the VP wants help. The model is
+partly answering *"who has sales already engaged?"* when the question is *"who
+should they engage next?"*
+
+**What I will not claim.** 23 conversions is thin. I cannot prove the model is
+worse than random — only that it is not distinguishable from random while a
+single existing column is. I am comfortable deciding on that asymmetry because
+the burden of proof sits with the model, not the status quo, but I will say it
+that way in the room rather than overselling 0.58x.
+
+**Where this leaves the build.** The serving step cannot be "surface the
+model's top accounts" — the audit just showed that is worse than a sort. It has
+to be built so the model is one replaceable input, measured against a live
+baseline, with a holdout. That is what `serving/` now has to do.
