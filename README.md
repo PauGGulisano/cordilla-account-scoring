@@ -28,6 +28,7 @@ Each audit script is standalone and prints what it checked, what it found, and
 the numbers behind it. Findings are greppable — they are prefixed `>> FINDING:`.
 
     cd audit
+    python 00_model_anatomy.py      # every tree, printed -- a memorised band, in plain sight
     python 01_data_integrity.py     # schema, keys, ranges, time span
     python 02_label_maturity.py     # 8.4% of labels have an open 90-day window
     python 03_intent_coverage.py    # 40% missing intent + what median imputation does

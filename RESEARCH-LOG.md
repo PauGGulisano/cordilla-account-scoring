@@ -374,3 +374,63 @@ cohorts with disqualifiers, an expired-data gate that removes a third of the
 list), plus the first mechanism this org has had for finding out whether any of
 it works. The last effort shipped a model and learned nothing for two quarters.
 This ships a measurement and learns something in one.
+
+## Entry 11 — Reading the model directly, not just testing it (`audit/00_model_anatomy.py`)
+
+Everything up to Entry 10 tested the model from the outside: fit clones, compare
+protocols, measure lift. I had not actually opened `model.pkl` and read what is
+in it. At 40 trees and `max_depth=2` that is a small enough object to print in
+full and read by hand, so I did.
+
+**What I asked for:** *"quiero ver explícitamente el modelo para ver qué está
+prediciendo y cómo."* Printed every tree, mapped the preprocessing exactly
+(OneHotEncoder categories, the seven imputer fill values), and reconstructed one
+account's score tree-by-tree against `predict_proba` to confirm I had the
+mechanics right before drawing conclusions from them.
+
+**What came out of it — the memorised band.** Trees 01 and 06 both isolate
+`intent_score` in `(22.75, 24.25]` and assign it `+3.66`, the single largest
+leaf value anywhere in the ensemble. That band holds **31 training rows, 7
+conversions, 22.6%** against a 6.5% file base rate. Neighbouring intent values
+(20–27, band excluded) convert at 7.1%. There is no mechanism by which
+intent=23.6 should be worth 3x intent=24.8 — two of forty trees exist because
+seven positive labels happened to sit close together.
+
+This is the same overfitting Entry 7 already measured as a 0.19 train/test AUC
+gap, but here it is legible without any statistics: you can point at the two
+lines of the tree printout. I would lead with this in the room over the CV
+numbers — it needs no explanation of what cross-validation is.
+
+**What I checked next because it worried me.** The imputed fill for missing
+`intent_score` is 25.3. I pulled every intent split threshold the ensemble
+actually uses and it lands between 24.3 and 26.6 — one bin away from the
+memorised band. The 40.2% of rows with no vendor coverage are one median shift
+away from being routed straight into a rule fit to seven coincidental rows.
+That reframes Entry 5's imputation finding: it is not just a calibration bias,
+it is calibration bias sitting next to a known fragile spot.
+
+**Non-monotonicity, checked rather than assumed.** Holding every other feature
+at its median/mode and sweeping `intent_score`, p(intent=4) = 0.067 is *higher*
+than p(intent=26) = 0.042, with 17 direction changes across the range. I went
+back to the raw conversion-by-decile numbers before calling this a model
+defect, and the underlying data is not monotonic either (1.4% / 13.0% / 2.9% /
+11.1% across adjacent deciles, ~73 rows each). Being fair to whoever built
+this: the model is not inventing noise, it is faithfully encoding decile-level
+noise. But "faithfully encodes noise" is still a description of overfitting,
+not of a usable ranking signal, and I said so plainly rather than softening it
+because the noise had an origin.
+
+**The top-10 by score, read as accounts rather than as an importance table.**
+The model's own highest scorer is 1,030 employees, 5 sales contacts, **zero**
+web touchpoints. Across the top 120: mean `sales_contacts_90d` 3.25 against a
+file mean of 1.60, and untouched accounts under-represented almost 2x versus
+the file. Entry 8 established this via permutation importance (30% of weight on
+`sales_contacts_90d`); this is the same conclusion read directly off the
+accounts the model likes best, which is a better thing to put in front of a
+panel than an importance bar chart.
+
+**Where this lands in the repo.** Added as `audit/00_model_anatomy.py` — step
+zero, because it is about what the object *is* before step 1 asks whether the
+data underneath it holds together. Findings from this script sharpen rather
+than replace Entries 5–8; the numbers are consistent, this just makes them
+readable without cross-validation as an intermediate step.

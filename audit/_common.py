@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 TODAY = pd.Timestamp("2026-08-01")
 
 # Feature columns in the exact order the model was trained on (from the README,
-# verified against the fitted ColumnTransformer in 01_data_integrity.py).
+# verified against the fitted ColumnTransformer in 00_model_anatomy.py and 01_data_integrity.py).
 FEATURES = [
     "account_type",
     "employee_count",
