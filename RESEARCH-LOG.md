@@ -300,6 +300,11 @@ them.
 
 ## Entry 10 — Base material for the presentation
 
+*(Written mid-session, before the model-internals work in Entry 11. Superseded
+by Entry 12, which is the actual last entry and folds this in — kept here
+rather than deleted because the brief asks for real working history, not a
+cleaned-up final state.)*
+
 Not the presentation. The numbers, claims and assumptions I would stand behind
 in the room, in one place.
 
@@ -434,3 +439,138 @@ zero, because it is about what the object *is* before step 1 asks whether the
 data underneath it holds together. Findings from this script sharpen rather
 than replace Entries 5–8; the numbers are consistent, this just makes them
 readable without cross-validation as an intermediate step.
+
+## Entry 12 — Final pass: base material for the presentation
+
+This is the actual last entry. It supersedes Entry 10 — everything there is
+folded in below, updated with what Entry 11 found by reading the model
+directly, and with what changed in the final proposal edit.
+
+**Before writing this, I ran the model myself rather than taking the audit
+scripts' printed numbers on faith.** Loaded `model.pkl`, called
+`predict_proba` on both CSVs independently, and spot-checked a handful of the
+numbers quoted in the proposal (the 0.472 cold-account AUC, the 14.7/8.7/7.8
+top-120 comparison) against the audit output before signing off on them. They
+matched. I then read the full proposal end to end and made a wording pass —
+mostly cutting the heavy em-dash punctuation the drafting had leaned on,
+replacing it with periods, commas and colons — no factual or numerical
+changes. Two of those edits broke grammar in the process (a missing
+apostrophe in "it's a sample-size problem", and a subject-verb mismatch in
+the Salesforce-outside paragraph where "confidence levels and disqualifiers
+... protects the holdout" no longer agreed once the parenthetical dashes came
+out); both are fixed in the committed version.
+
+### The one-sentence version
+
+Cordilla has a model nobody vouches for; it has real but weak signal, it is at
+chance on exactly the accounts it would be used for, a single existing column
+beats it, and the reason the last effort died is more likely that nobody ever
+measured it against a control than any single data defect — so what I am
+shipping is the measurement, with the model inside it as a challenger.
+
+### The six numbers
+
+| claim | number | where |
+|---|---|---|
+| The advertised performance is in-sample | AUC **0.759** in-sample vs **0.567** honest (CV, sd 0.072) | audit 05 |
+| It loses to one column | top-decile lift **1.12x** vs **1.88x** for `sales_contacts_90d`, 0/20 repeats won | audit 05 |
+| On cold accounts it is at chance | AUC **0.472**, CI [0.30, 0.53]; lift **0.58x** vs **2.83x** for `web_touchpoints_90d` | audit 06 |
+| ~30% of what it knows is prior rep attention | `sales_contacts_90d` = **29.8%** of permutation importance | audit 06 |
+| A third of the live batch is expired | **102 of 300** accounts, median snapshot age **332 days** | serving |
+| Two trees are built on 7 coincidental rows | intent_score band **(22.75, 24.25]**, 31 rows, 22.6% conversion vs 6.5% base, largest leaf in the model | audit 00 |
+
+The one for a non-technical room, still the strongest: **in the top 120
+accounts, sorting by one column finds 14.7 conversions, the model finds 8.7,
+picking at random finds 7.8.** No AUC required.
+
+The one I'd show if someone wants to see it rather than be told: the actual
+two lines of the tree printout from audit 00 —
+
+    if intent_score <= 24.25
+        then if intent_score <= 22.75  -> leaf: +0.42
+                                   else -> leaf: +3.66
+
+— next to the fact that the imputed value for missing intent (25.3) lands one
+split away from that exact band. It needs no explanation of cross-validation
+to land in a room that has never heard of it.
+
+### Data defects, ranked by how much they matter
+
+Reordered from Entry 10 now that the anatomy work is in. Not by how
+interesting they are to find, but by how much they'd change what I'd tell the
+VP to do:
+
+1. **The model underperforms a sort, and on cold accounts is at chance.** This
+   is the only finding that changes the ship/no-ship decision by itself.
+2. **A third of the live batch has expired evidence the model can't see.**
+   This changes the serving design, independent of whether the model is any
+   good.
+3. **Two trees memorised a 7-row coincidence, one imputation bin away from
+   catching the other 40% of the file.** This explains why finding 1 is true
+   in a way a panel can verify by reading two lines, but doesn't change the
+   decision on its own.
+4. **101 rows (8.4%) are censored labels; 40% of intent is imputed as
+   average.** Real, and worth fixing in any v2, but neither moves the
+   ship/no-ship call — I checked both against the top decile specifically to
+   confirm they don't.
+
+### Where I was wrong
+
+1. **The censoring/protocol hypothesis.** I predicted a random split would
+   flatter the model versus out-of-time. It does not — 0.551 vs 0.568, the
+   out-of-time number is higher. The real gap is in-sample vs any holdout.
+   Kept in the repo at `audit/04_split_experiment.py`.
+2. **Tie-breaking.** My first baseline comparison broke ties by dataframe
+   order, which invented signal in the integer-valued columns. Fixed with
+   random tie-breaking; the baselines got weaker and still won.
+3. **Not wrong, but worth recording as a check that held:** I expected the
+   non-monotonic intent response (Entry 11) to be a pure model defect, and
+   went back to the raw conversion-by-decile numbers before saying so. The
+   underlying data is also non-monotonic on that feature — the model is
+   faithfully encoding real decile-level noise, not inventing it. Doesn't
+   change the verdict (faithfully encoding noise is still not a usable
+   signal) but changes how I'd phrase the criticism in the room.
+
+### Assumptions I am making
+
+- "Today" is 2026-08-01 (given). All ages derive from it.
+- Fitting spec-identical clones is auditing, not retraining. `model.pkl` is
+  never refitted, anywhere, including in the anatomy work in audit 00.
+- The label means what its name says: converted within 90 days of snapshot.
+  Finding 1 depends entirely on this.
+- Reading two trees' split thresholds as "memorisation" rather than
+  legitimate signal is an interpretive judgment, not a statistical test — I'm
+  leaning on the band being 1.5 points wide and built from 7 rows to make
+  that case, not a p-value.
+- Cohort thresholds (6+ web touchpoints, intent >= 40) are calibrated from
+  the training data's cold subset, not chosen for convenience — but they are
+  defaults, not results.
+- `sales_contacts_90d == 0` is my proxy for "untouched". Imperfect: it is a
+  90-day window, so a long-lapsed account looks untouched.
+
+### What I would say if the panel removes a data source
+
+If the intent vendor disappears, very little changes — coverage is flat across
+account size in this file, and `web_touchpoints_90d` (first-party, free) is the
+stronger cold-account signal anyway at 2.83x versus 1.73x. If web analytics
+disappears, the design loses its champion ranker and I would fall back to the
+trial-state cohorts, which are small (36 accounts here) but the most
+interpretable. If headcount is cut, the measurement survives and the LLM step
+is the first thing I would drop — the cohorts and the holdout are the
+load-bearing parts, the generated copy is not.
+
+### The uncomfortable question I expect
+
+"You spent the exercise proving a model does not work. What did you actually
+deliver?" — A worklist that is better than what reps have today (evidence
+cohorts with disqualifiers, an expired-data gate that removes a third of the
+list), plus the first mechanism this org has had for finding out whether any
+of it works. The last effort shipped a model and learned nothing for two
+quarters. This ships a measurement and learns something in one.
+
+"Why should I believe an audit that spent this much effort proving a
+negative?" — Because I didn't go looking for a negative. Entry 6 disproved my
+own leading hypothesis. Entry 11 fully expected the memorised band to poison
+the top decile the way the imputation bias does in the middle, checked, and it
+doesn't — that's in the proposal as a stated limit, not smoothed over. The
+audit found what it found; it didn't find what I predicted going in.
